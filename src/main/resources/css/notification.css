@@ -1,0 +1,35 @@
+/* Modern Dashboard Style for Notification Center */
+
+.list-view {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-padding: 10px;
+}
+
+.list-cell {
+    -fx-background-color: #2d2d3a;
+    -fx-background-radius: 8px;
+    -fx-padding: 15px;
+    -fx-margin: 5px 0px;
+    -fx-text-fill: #a8dadc;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+    -fx-border-color: #1e1e24;
+    -fx-border-width: 0 0 5px 0;
+}
+
+.list-cell:hover {
+    -fx-background-color: #38384a;
+    -fx-cursor: hand;
+}
+
+.list-cell:selected {
+    -fx-background-color: #457b9d;
+    -fx-text-fill: white;
+}
+
+/* Unread highlighted state */
+.list-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}

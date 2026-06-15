@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bloodlink.controller.DonorController"
+            style="-fx-background-color: #0f0f14;"
+            stylesheets="@../css/style.css"
+            prefWidth="1200" prefHeight="750">
+
+    <!-- Top Navigation Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #1a1a24; -fx-padding: 15 30 15 30;
+                     -fx-border-color: #2b2b38; -fx-border-width: 0 0 1 0;">
+            <Label text="BloodLink" style="-fx-text-fill: #0077b6; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <Label fx:id="welcomeUserLabel" text="Welcome, User"
+                       style="-fx-text-fill: #caf0f8; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button fx:id="logoutButton" text="Log Out" onAction="#handleLogout" styleClass="button-secondary"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- Sidebar -->
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #1a1a24; -fx-padding: 25 15 25 15;
+                                   -fx-border-color: #2b2b38; -fx-border-width: 0 1 0 0;" prefWidth="230">
+            <Label text="NAVIGATION" style="-fx-text-fill: #8d99ae; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+            <Button text="Dashboard"      onAction="#handleGoToDashboard"     styleClass="button-secondary" maxWidth="Infinity"/>
+            <Button text="Donors"         onAction="#handleGoToDonors"        maxWidth="Infinity"
+                    style="-fx-background-color: linear-gradient(to right, #023e8a, #0077b6); -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 6; -fx-padding: 10;"/>
+            <Button text="Blood Requests" onAction="#handleGoToRequests"      styleClass="button-secondary" maxWidth="Infinity"/>
+            <Button fx:id="donationSidebarButton" text="Donations"      onAction="#handleGoToDonations"     styleClass="button-secondary" maxWidth="Infinity"/>
+            <Button fx:id="analyticsSidebarButton" text="Analytics"      onAction="#handleGoToAnalytics"     styleClass="button-secondary" maxWidth="Infinity"/>
+            <Button fx:id="notificationsButton" text="Notifications (0)" onAction="#handleGoToNotifications" styleClass="button-secondary" maxWidth="Infinity"/>
+            <Button fx:id="settingsSidebarButton" text="Settings"       onAction="#handleGoToSettings"      styleClass="button-secondary" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <!-- Center: Split layout — form left, profile card right -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+            <content>
+                <HBox spacing="25" style="-fx-padding: 30;">
+
+                    <!-- ═══════════════ LEFT: Edit Form ═══════════════ -->
+                    <VBox fx:id="formPanel" prefWidth="330" spacing="14" styleClass="auth-card" HBox.hgrow="NEVER">
+                        <padding><Insets top="22" right="22" bottom="22" left="22"/></padding>
+
+                        <Label fx:id="formTitleLabel" text="Donor Profile Form"
+                               style="-fx-text-fill: #caf0f8; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Label fx:id="statusLabel" wrapText="true" minHeight="18"
+                               style="-fx-font-size: 12px;"/>
+
+                        <!-- Full Name -->
+                        <VBox spacing="5">
+                            <Label text="Full Name" textFill="#caf0f8" style="-fx-font-weight: bold;"/>
+                            <TextField fx:id="nameField" promptText="Enter full name" styleClass="text-field"/>
+                        </VBox>
+
+                        <!-- Blood Group -->
+                        <VBox spacing="5">
+                            <Label text="Blood Group" textFill="#caf0f8" style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="bloodGroupComboBox" maxWidth="Infinity" promptText="Select Group" styleClass="combo-box"/>
+                        </VBox>
+
+                        <!-- Location -->
+                        <VBox spacing="5">
+                            <Label text="Location" textFill="#caf0f8" style="-fx-font-weight: bold;"/>
+                            <TextField fx:id="locationField" promptText="City or Area" styleClass="text-field"/>
+                        </VBox>
+
+                        <!-- Phone -->
+                        <VBox spacing="5">
+                            <Label text="Phone Number" textFill="#caf0f8" style="-fx-font-weight: bold;"/>
+                            <TextField fx:id="phoneField" promptText="Contact phone number" styleClass="text-field"/>
+                        </VBox>
+
+                        <!-- Last Donation Date -->
+                        <VBox spacing="5">
+                            <Label text="Last Donation Date" textFill="#caf0f8" style="-fx-font-weight: bold;"/>
+                            <DatePicker fx:id="lastDonationDatePicker" maxWidth="Infinity" promptText="Select date (if any)"/>
+                        </VBox>
+
+                        <!-- Availability -->
+                        <CheckBox fx:id="availabilityCheckBox" selected="true"
+                                  text="Available for Transfusions" textFill="#caf0f8">
+                            <VBox.margin><Insets top="4"/></VBox.margin>
+                        </CheckBox>
+
+                        <!-- Buttons row -->
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <VBox.margin><Insets top="6"/></VBox.margin>
+                            <Button fx:id="saveButton" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                    onAction="#handleSaveDonor" styleClass="button-primary" text="Save Donor"/>
+                            <Button fx:id="clearButton" onAction="#handleClearForm" styleClass="button-secondary" text="Clear"/>
+                        </HBox>
+
+                        <Button fx:id="deleteButton" maxWidth="Infinity" onAction="#handleDeleteDonor"
+                                style="-fx-background-color: #e63946; -fx-text-fill: white; -fx-font-weight: bold;
+                                       -fx-background-radius: 6; -fx-padding: 10; -fx-cursor: hand;"
+                                text="Delete Profile"/>
+                    </VBox>
+
+                    <!-- ═══════════════ RIGHT: Profile Card + Table ═══════════════ -->
+                    <VBox fx:id="rightPanel" spacing="20" HBox.hgrow="ALWAYS">
+
+                        <!-- Filter bar (Admin only) -->
+                        <HBox fx:id="filterBar" alignment="CENTER_LEFT" spacing="15" styleClass="auth-card" VBox.vgrow="NEVER">
+                            <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                            <Label text="Filters:" textFill="#caf0f8" style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="searchBloodComboBox" promptText="Blood Group" styleClass="combo-box" prefWidth="130"/>
+                            <TextField fx:id="searchLocationField" promptText="Search Location..." styleClass="text-field" prefWidth="180"/>
+                            <Button onAction="#handleSearch"      styleClass="button-primary"   text="Filter" style="-fx-padding: 8 16;"/>
+                            <Button onAction="#handleResetSearch" styleClass="button-secondary" text="Reset"  style="-fx-padding: 7 15;"/>
+                        </HBox>
+
+                        <!-- Donor table (Admin only) -->
+                        <TableView fx:id="donorTable" VBox.vgrow="ALWAYS" styleClass="table-view">
+                            <columns>
+                                <TableColumn fx:id="idCol"           prefWidth="50"  text="ID"/>
+                                <TableColumn fx:id="nameCol"         prefWidth="150" text="Full Name"/>
+                                <TableColumn fx:id="bloodGroupCol"   prefWidth="100" text="Blood Group"/>
+                                <TableColumn fx:id="locationCol"     prefWidth="130" text="Location"/>
+                                <TableColumn fx:id="phoneCol"        prefWidth="120" text="Phone Number"/>
+                                <TableColumn fx:id="availabilityCol" prefWidth="100" text="Available"/>
+                                <TableColumn fx:id="lastDonationCol" prefWidth="130" text="Last Donation"/>
+                            </columns>
+                        </TableView>
+
+                        <!-- Seeker actions row (Seeker only) -->
+                        <HBox fx:id="seekerActionsRow" spacing="10" alignment="CENTER_RIGHT" visible="false" managed="false">
+                            <Button text="🤝 Request Donation" onAction="#handleRequestDonation" styleClass="button-primary"/>
+                        </HBox>
+
+                        <!-- ════ Donor Profile Display Card (Donor role only) ════ -->
+                        <VBox fx:id="donorInfoCard" spacing="0" visible="false" managed="false"
+                              VBox.vgrow="ALWAYS"
+                              style="-fx-background-color: #1a1a24; -fx-background-radius: 16;
+                                     -fx-border-color: #2b2b38; -fx-border-radius: 16; -fx-border-width: 1;">
+
+                            <!-- Hero / banner strip -->
+                            <VBox alignment="CENTER" spacing="16"
+                                  style="-fx-background-color: linear-gradient(to bottom right, #023e8a, #0077b6);
+                                         -fx-background-radius: 16 16 0 0; -fx-padding: 30 20 20 20;">
+
+                                <!-- Profile picture circle -->
+                                <StackPane>
+                                    <!-- Circular clip placeholder background -->
+                                    <VBox fx:id="avatarContainer" prefWidth="110" prefHeight="110"
+                                          style="-fx-background-color: #0f0f14; -fx-background-radius: 55;
+                                                 -fx-border-color: #caf0f8; -fx-border-width: 3; -fx-border-radius: 55;"
+                                          alignment="CENTER">
+                                        <!-- Default avatar initials -->
+                                        <Label fx:id="avatarInitialsLabel" text="?"
+                                               style="-fx-text-fill: #caf0f8; -fx-font-size: 38px; -fx-font-weight: bold;"/>
+                                        <!-- Real profile image (shown when set) -->
+                                        <ImageView fx:id="profileImageView"
+                                                   fitWidth="104" fitHeight="104"
+                                                   preserveRatio="false"
+                                                   smooth="true"
+                                                   visible="false" managed="false"/>
+                                    </VBox>
+                                </StackPane>
+
+                                <!-- Change Photo button -->
+                                <Button fx:id="changePhotoButton" text="📷  Change Photo"
+                                        onAction="#handleChangePhoto"
+                                        style="-fx-background-color: rgba(255,255,255,0.15);
+                                               -fx-text-fill: white; -fx-font-size: 12px;
+                                               -fx-background-radius: 20; -fx-padding: 6 16;
+                                               -fx-cursor: hand; -fx-border-color: rgba(255,255,255,0.4);
+                                               -fx-border-radius: 20;"/>
+
+                                <!-- Donor name -->
+                                <Label fx:id="profileNameLabel" text="—"
+                                       style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+                                <!-- Blood group badge -->
+                                <Label fx:id="profileBloodGroupLabel" text="—"
+                                       style="-fx-background-color: #e63946; -fx-text-fill: white;
+                                              -fx-font-size: 15px; -fx-font-weight: bold;
+                                              -fx-background-radius: 30; -fx-padding: 4 18;"/>
+                            </VBox>
+
+                            <!-- Info rows -->
+                            <VBox spacing="0" style="-fx-padding: 24 28 24 28;">
+
+                                <!-- Location row -->
+                                <HBox spacing="14" alignment="CENTER_LEFT"
+                                      style="-fx-padding: 14 0 14 0; -fx-border-color: transparent transparent #2b2b38 transparent; -fx-border-width: 1;">
+                                    <Label text="📍" style="-fx-font-size: 18px;"/>
+                                    <VBox spacing="2">
+                                        <Label text="LOCATION" style="-fx-text-fill: #8d99ae; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="profileLocationLabel" text="—"
+                                               style="-fx-text-fill: #caf0f8; -fx-font-size: 15px;"/>
+                                    </VBox>
+                                </HBox>
+
+                                <!-- Phone row -->
+                                <HBox spacing="14" alignment="CENTER_LEFT"
+                                      style="-fx-padding: 14 0 14 0; -fx-border-color: transparent transparent #2b2b38 transparent; -fx-border-width: 1;">
+                                    <Label text="📞" style="-fx-font-size: 18px;"/>
+                                    <VBox spacing="2">
+                                        <Label text="PHONE" style="-fx-text-fill: #8d99ae; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="profilePhoneLabel" text="—"
+                                               style="-fx-text-fill: #caf0f8; -fx-font-size: 15px;"/>
+                                    </VBox>
+                                </HBox>
+
+                                <!-- Last Donation row -->
+                                <HBox spacing="14" alignment="CENTER_LEFT"
+                                      style="-fx-padding: 14 0 14 0; -fx-border-color: transparent transparent #2b2b38 transparent; -fx-border-width: 1;">
+                                    <Label text="🩸" style="-fx-font-size: 18px;"/>
+                                    <VBox spacing="2">
+                                        <Label text="LAST DONATION" style="-fx-text-fill: #8d99ae; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="profileLastDonationLabel" text="—"
+                                               style="-fx-text-fill: #caf0f8; -fx-font-size: 15px;"/>
+                                    </VBox>
+                                </HBox>
+
+                                <!-- Availability row -->
+                                <HBox spacing="14" alignment="CENTER_LEFT"
+                                      style="-fx-padding: 14 0 14 0;">
+                                    <Label text="✅" style="-fx-font-size: 18px;"/>
+                                    <VBox spacing="2">
+                                        <Label text="STATUS" style="-fx-text-fill: #8d99ae; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="profileAvailabilityLabel" text="—"
+                                               style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                </HBox>
+
+                            </VBox>
+
+                            <!-- Bottom status hint -->
+                            <Label fx:id="infoStatusLabel" wrapText="true" maxWidth="Infinity"
+                                   style="-fx-background-color: #12121a; -fx-padding: 12 20;
+                                          -fx-background-radius: 0 0 16 16; -fx-font-size: 12px;
+                                          -fx-text-fill: #f4a261; -fx-font-style: italic;"/>
+
+                        </VBox>
+                        <!-- ════ End Donor Profile Card ════ -->
+
+                    </VBox>
+                    <!-- End right panel -->
+
+                </HBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

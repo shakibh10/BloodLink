@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #121214;" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bloodlink.controller.DonationController">
+   
+   <!-- Header Area -->
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="70.0" spacing="20.0" style="-fx-background-color: #1e1e24; -fx-border-color: #2d2d38; -fx-border-width: 0 0 1.5 0;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets left="20.0" right="20.0" />
+         </padding>
+         <children>
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleGoToDashboard" style="-fx-background-color: #2d2d38; -fx-text-fill: #f1faee; -fx-background-radius: 6;" text="← Back to Dashboard" />
+            <Label text="Donation Tracking Log" textFill="#e63946">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+
+   <!-- Main workspace split panel -->
+   <center>
+      <HBox spacing="20.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            
+            <!-- Left Panel: Donation Form -->
+            <VBox prefWidth="320.0" spacing="15.0" styleClass="auth-card" HBox.hgrow="NEVER">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Label text="Log Donation Event" textFill="#f1faee">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="statusLabel" wrapText="true" minHeight="20.0" textFill="#e63946" />
+                  
+                  <VBox spacing="12.0">
+                     <children>
+                        <!-- Donor Selection (ComboBox) -->
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Select Donor" textFill="#a8dadc" />
+                              <ComboBox fx:id="donorComboBox" maxWidth="1.7976931348623157E308" promptText="Choose Donor profile" styleClass="auth-combobox" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Blood Request ID (Optional) -->
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Match Request ID (Optional)" textFill="#a8dadc" />
+                              <TextField fx:id="bloodRequestField" promptText="Enter request ID if matched" styleClass="auth-input-field" />
+                           </children>
+                        </VBox>
+
+                        <!-- Donation Date -->
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Donation Date" textFill="#a8dadc" />
+                              <DatePicker fx:id="donationDatePicker" maxWidth="1.7976931348623157E308" promptText="Choose date" styleClass="auth-input-field" />
+                           </children>
+                        </VBox>
+
+                        <!-- Volume in ML -->
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Volume (ml)" textFill="#a8dadc" />
+                              <TextField fx:id="volumeField" promptText="Standard: 450" styleClass="auth-input-field" />
+                           </children>
+                        </VBox>
+
+                        <!-- Verification Status -->
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Testing Verification Status" textFill="#a8dadc" />
+                              <ComboBox fx:id="statusComboBox" maxWidth="1.7976931348623157E308" promptText="Select Status" styleClass="auth-combobox" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+
+                  <!-- Action buttons -->
+                  <HBox spacing="10.0">
+                     <children>
+                        <Button fx:id="saveButton" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSaveDonation" styleClass="auth-button" text="Log Donation" />
+                        <Button fx:id="clearButton" mnemonicParsing="false" onAction="#handleClearForm" style="-fx-background-color: #2d2d38; -fx-text-fill: #f1faee; -fx-background-radius: 6; -fx-padding: 12;" text="Clear" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  
+                  <Button fx:id="deleteButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleDeleteDonation" style="-fx-background-color: #e63946; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10;" text="Delete Donation Log" />
+               </children>
+            </VBox>
+
+            <!-- Right Panel: Table View -->
+            <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Logged Donation History" textFill="#f1faee">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="donationTable" style="-fx-background-color: #1e1e24; -fx-border-color: #2d2d38; -fx-border-radius: 8; -fx-background-radius: 8;" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="idCol" prefWidth="55.0" text="Log ID" />
+                      <TableColumn fx:id="donorIdCol" prefWidth="120.0" text="Donor (ID)" />
+                      <TableColumn fx:id="requestIdCol" prefWidth="130.0" text="Emergency Match ID" />
+                      <TableColumn fx:id="dateCol" prefWidth="140.0" text="Donation Date" />
+                      <TableColumn fx:id="volumeCol" prefWidth="120.0" text="Volume (ml)" />
+                      <TableColumn fx:id="statusCol" prefWidth="130.0" text="Verification Status" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+         </children>
+      </HBox>
+   </center>
+</BorderPane>

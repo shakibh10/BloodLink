@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #0f0f14;" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bloodlink.controller.RegisterController">
+   <padding>
+      <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+   </padding>
+   <children>
+      <!-- Authentication Card Container -->
+      <VBox alignment="CENTER" maxWidth="400.0" spacing="20.0" styleClass="auth-card" VBox.vgrow="NEVER">
+         <padding>
+            <Insets bottom="40.0" left="35.0" right="35.0" top="40.0" />
+         </padding>
+         <children>
+            <!-- System Branding -->
+            <Label text="BLOODLINK" textFill="#0077b6">
+               <font>
+                  <Font name="System Bold" size="30.0" />
+               </font>
+            </Label>
+            
+            <!-- Form Title -->
+            <Label text="Create a new account" textFill="#caf0f8">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Label>
+
+            <!-- Error message area -->
+            <Label fx:id="statusLabel" alignment="CENTER" wrapText="true" minHeight="20.0" textFill="#ff4d5a" />
+
+            <!-- Input Fields Container -->
+            <VBox spacing="12.0" alignment="CENTER_LEFT">
+               <children>
+                  <!-- Username Field -->
+                  <Label text="Username" textFill="#caf0f8" style="-fx-font-weight: bold;" />
+                  <TextField fx:id="usernameField" promptText="Choose a username" styleClass="text-field" maxWidth="Infinity" />
+                  
+                  <!-- Email Field -->
+                  <Label text="Email Address" textFill="#caf0f8" style="-fx-font-weight: bold;" />
+                  <TextField fx:id="emailField" promptText="Enter your email" styleClass="text-field" maxWidth="Infinity" />
+                  
+                  <!-- Password Field -->
+                  <Label text="Password" textFill="#caf0f8" style="-fx-font-weight: bold;" />
+                  <PasswordField fx:id="passwordField" promptText="Create a secure password" styleClass="password-field" maxWidth="Infinity" />
+                  
+                  <!-- Role Selector Field -->
+                  <Label text="Account Type / Role" textFill="#caf0f8" style="-fx-font-weight: bold;" />
+                  <ComboBox fx:id="roleComboBox" maxWidth="Infinity" promptText="Select your role" styleClass="combo-box" />
+               </children>
+            </VBox>
+
+            <!-- Primary Action Button -->
+            <Button fx:id="registerButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleRegister" text="Create Account" styleClass="button-primary">
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+            </Button>
+
+            <!-- Link to Sign In -->
+            <Hyperlink fx:id="loginLink" onAction="#handleGoToLogin" text="Already have an account? Sign In" textFill="#90e0ef">
+               <font>
+                  <Font size="12.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="5.0" />
+               </VBox.margin>
+            </Hyperlink>
+         </children>
+      </VBox>
+   </children>
+</VBox>

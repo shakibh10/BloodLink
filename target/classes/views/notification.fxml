@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.bloodlink.controller.NotificationController"
+      spacing="20" 
+      style="-fx-background-color: #1e1e24;" 
+      stylesheets="@../css/style.css, @../css/notification.css"
+      prefWidth="800" 
+      prefHeight="600">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <!-- Header Panel -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Button fx:id="backButton" text="← Back" onAction="#handleGoToDashboard" styleClass="button-secondary"/>
+        <Label text="Notification Center" style="-fx-text-fill: #e63946; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="unreadBadgeLabel" text="0 Unread Alerts" style="-fx-text-fill: #f4a261; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-color: #3d3d4d; -fx-padding: 5 12 5 12; -fx-background-radius: 15;"/>
+    </HBox>
+
+    <!-- Status Output Label -->
+    <Label fx:id="statusLabel" wrapText="true" style="-fx-font-size: 13px;"/>
+
+    <!-- Main Content Panel (Notification Feed) -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="Your Alert Feed" style="-fx-text-fill: #f1faee; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <ListView fx:id="notificationListView" VBox.vgrow="ALWAYS" 
+                  style="-fx-background-color: #2d2d3a; -fx-control-inner-background: #2d2d3a; -fx-background-insets: 0; -fx-padding: 5;"/>
+    </VBox>
+
+
+
+    <!-- Toolbar Action Panel -->
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button fx:id="markReadButton" text="Mark Selected as Read" onAction="#handleMarkSelectedAsRead" styleClass="button-primary"/>
+        <Button fx:id="refreshButton" text="Refresh" onAction="#handleRefresh" styleClass="button-secondary"/>
+        <Button fx:id="deleteButton" text="Delete Notification" onAction="#handleDeleteNotification" style="-fx-background-color: #e63946; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+    </HBox>
+
+</VBox>

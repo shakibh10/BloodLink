@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1050.0" style="-fx-background-color: #121214;" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bloodlink.controller.RequestController">
+   
+   <!-- Header bar -->
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="70.0" spacing="20.0" style="-fx-background-color: #1e1e24; -fx-border-color: #2d2d38; -fx-border-width: 0 0 1.5 0;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets left="20.0" right="20.0" />
+         </padding>
+         <children>
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleGoToDashboard" style="-fx-background-color: #2d2d38; -fx-text-fill: #f1faee; -fx-background-radius: 6;" text="← Back to Dashboard" />
+            <Label text="Blood Request Registry" textFill="#e63946">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+
+   <!-- Center workspace -->
+   <center>
+      <HBox spacing="20.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            
+            <!-- Left Panel: Submission Form -->
+            <VBox fx:id="formPanel" prefWidth="320.0" spacing="15.0" styleClass="auth-card" HBox.hgrow="NEVER">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Label text="New Blood Request" textFill="#f1faee">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="statusLabel" wrapText="true" minHeight="20.0" textFill="#e63946" />
+                  
+                  <VBox spacing="12.0">
+                     <children>
+                        <!-- Patient Name -->
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Patient Full Name" textFill="#a8dadc" />
+                              <TextField fx:id="patientNameField" promptText="Enter patient's name" styleClass="auth-input-field" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Blood Group Combo -->
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Blood Group Required" textFill="#a8dadc" />
+                              <ComboBox fx:id="bloodGroupComboBox" maxWidth="1.7976931348623157E308" promptText="Choose Blood Group" styleClass="auth-combobox" />
+                           </children>
+                        </VBox>
+
+                        <!-- Location Field -->
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Hospital / Delivery Location" textFill="#a8dadc" />
+                              <TextField fx:id="locationField" promptText="Hospital name or address" styleClass="auth-input-field" />
+                           </children>
+                        </VBox>
+
+                        <!-- Urgency Combo -->
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Urgency Level" textFill="#a8dadc" />
+                              <ComboBox fx:id="urgencyComboBox" maxWidth="1.7976931348623157E308" promptText="Select Urgency" styleClass="auth-combobox" />
+                           </children>
+                        </VBox>
+
+                        <!-- Required Date Picker -->
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Required Date" textFill="#a8dadc" />
+                              <DatePicker fx:id="requiredDatePicker" maxWidth="1.7976931348623157E308" promptText="Select target date" styleClass="auth-input-field" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+
+                  <!-- Form Action buttons -->
+                  <HBox spacing="10.0">
+                     <children>
+                        <Button fx:id="submitButton" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSubmitRequest" styleClass="auth-button" text="Submit Request" />
+                        <Button fx:id="clearButton" mnemonicParsing="false" onAction="#handleClearForm" style="-fx-background-color: #2d2d38; -fx-text-fill: #f1faee; -fx-background-radius: 6; -fx-padding: 12;" text="Clear" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <!-- Right Panel: Filters and Roster Table -->
+            <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+               <children>
+                  
+                  <!-- Filter bar -->
+                  <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="auth-card" VBox.vgrow="NEVER">
+                     <padding>
+                        <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                     </padding>
+                     <children>
+                        <Label text="Filters:" textFill="#f1faee">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <ComboBox fx:id="searchBloodComboBox" promptText="Blood Group" styleClass="auth-combobox" prefWidth="120.0" />
+                        <TextField fx:id="searchLocationField" promptText="Hospital Location..." styleClass="auth-input-field" prefWidth="150.0" />
+                        <ComboBox fx:id="searchStatusComboBox" promptText="Status" styleClass="auth-combobox" prefWidth="110.0" />
+                        
+                        <Button fx:id="searchButton" mnemonicParsing="false" onAction="#handleSearch" styleClass="auth-button" text="Filter" style="-fx-padding: 8 15;" />
+                        <Button fx:id="resetButton" mnemonicParsing="false" onAction="#handleResetSearch" style="-fx-background-color: #2d2d38; -fx-text-fill: #f1faee; -fx-background-radius: 6; -fx-padding: 8 15;" text="Reset" />
+                     </children>
+                  </HBox>
+
+                  <!-- Requests Table View -->
+                  <TableView fx:id="requestTable" style="-fx-background-color: #1e1e24; -fx-border-color: #2d2d38; -fx-border-radius: 8; -fx-background-radius: 8;" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="idCol" prefWidth="50.0" text="ID" />
+                      <TableColumn fx:id="patientCol" prefWidth="140.0" text="Patient Name" />
+                      <TableColumn fx:id="acceptedByCol" prefWidth="140.0" text="Accepted By" />
+                      <TableColumn fx:id="bloodGroupCol" prefWidth="90.0" text="Blood Group" />
+                      <TableColumn fx:id="locationCol" prefWidth="130.0" text="Hospital / Location" />
+                      <TableColumn fx:id="urgencyCol" prefWidth="95.0" text="Urgency" />
+                      <TableColumn fx:id="statusCol" prefWidth="95.0" text="Status" />
+                      <TableColumn fx:id="requiredDateCol" prefWidth="120.0" text="Required Date" />
+                    </columns>
+                  </TableView>
+
+                  <!-- Table Action Buttons Row -->
+                  <HBox spacing="15.0" alignment="CENTER_RIGHT" VBox.vgrow="NEVER">
+                     <children>
+                        <Button fx:id="completeButton" mnemonicParsing="false" onAction="#handleCompleteRequest" style="-fx-background-color: #2a9d8f; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 20;" text="Mark Completed" />
+                        <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#handleCancelRequest" style="-fx-background-color: #e63946; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 20;" text="Cancel Request" />
+                        <Button fx:id="donateButton" visible="false" managed="false" mnemonicParsing="false" onAction="#handleDonateOffer" style="-fx-background-color: #0077b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 20;" text="🤝 Donate" />
+                     </children>
+                     <padding>
+                        <Insets top="5.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+
+         </children>
+      </HBox>
+   </center>
+</BorderPane>

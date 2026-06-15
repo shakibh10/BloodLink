@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.bloodlink.controller.DashboardController"
+            style="-fx-background-color: #0f0f14;" 
+            stylesheets="@../css/style.css"
+            prefWidth="1100" 
+            prefHeight="750">
+
+    <!-- Top Navigation Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #1a1a24; -fx-padding: 15 30 15 30; -fx-border-color: #2b2b38; -fx-border-width: 0 0 1 0;">
+            <Label text="BloodLink" style="-fx-text-fill: #0077b6; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <Label fx:id="welcomeUserLabel" text="Welcome, User" style="-fx-text-fill: #caf0f8; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button fx:id="logoutButton" text="Log Out" onAction="#handleLogout" styleClass="button-secondary"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- Side Menu Panel -->
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #1a1a24; -fx-padding: 25 15 25 15; -fx-border-color: #2b2b38; -fx-border-width: 0 1 0 0;" prefWidth="230">
+            <Label text="NAVIGATION" style="-fx-text-fill: #8d99ae; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+            
+            <Button text="Dashboard" onAction="#handleGoToDashboard" styleClass="button-primary" maxWidth="Infinity" style="-fx-background-color: linear-gradient(to right, #023e8a, #0077b6);" />
+            <Button text="Donors" onAction="#handleGoToDonors" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button text="Blood Requests" onAction="#handleGoToRequests" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button fx:id="donationSidebarButton" text="Donations" onAction="#handleGoToDonations" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button fx:id="analyticsSidebarButton" text="Analytics" onAction="#handleGoToAnalytics" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button fx:id="notificationsButton" text="Notifications (0)" onAction="#handleGoToNotifications" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button fx:id="settingsSidebarButton" text="Settings" onAction="#handleGoToSettings" styleClass="button-secondary" maxWidth="Infinity" />
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <VBox fx:id="adminToolsSection" spacing="10">
+                <Label text="ADMIN TOOLS" style="-fx-text-fill: #8d99ae; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 0 0 5 0;"/>
+                <Button text="Eligibility Scan" onAction="#handleRunEligibilityScan" style="-fx-background-color: #2a9d8f; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" maxWidth="Infinity"/>
+                <Button text="Export Logs" onAction="#handleExportLogs" style="-fx-background-color: #e9c46a; -fx-text-fill: #1a1a24; -fx-font-weight: bold; -fx-cursor: hand;" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- Center Scrollable Content Area -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" stylesheets="@../css/style.css">
+            <content>
+                <VBox spacing="25" style="-fx-padding: 30;">
+                    
+                    <!-- Metrics Summary Row -->
+                    <GridPane hgap="20" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="33.3" />
+                            <ColumnConstraints percentWidth="33.3" />
+                            <ColumnConstraints percentWidth="33.3" />
+                        </columnConstraints>
+
+                        <!-- Total Donors Card -->
+                        <VBox spacing="8" styleClass="auth-card" GridPane.columnIndex="0">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                            <children>
+                                <Label text="TOTAL REGISTERED DONORS" style="-fx-text-fill: #90e0ef; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                                <HBox alignment="BASELINE_LEFT" spacing="10">
+                                    <Label fx:id="totalDonorsLabel" text="0" style="-fx-text-fill: #ffffff; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                                    <Label fx:id="availableDonorsLabel" text="(0 Available)" style="-fx-text-fill: #00b4d8; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Open Requests Card -->
+                        <VBox spacing="8" styleClass="auth-card" GridPane.columnIndex="1">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                            <children>
+                                <Label text="ACTIVE EMERGENCY REQUESTS" style="-fx-text-fill: #ffb703; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                                <HBox alignment="BASELINE_LEFT" spacing="10">
+                                    <Label fx:id="totalRequestsLabel" text="0" style="-fx-text-fill: #ffffff; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                                    <Label fx:id="pendingRequestsLabel" text="(0 Pending)" style="-fx-text-fill: #ff4d5a; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Blood Volume Collected Card -->
+                        <VBox spacing="8" styleClass="auth-card" GridPane.columnIndex="2">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                            <children>
+                                <Label text="BLOOD TRANSFUSED (TOTAL)" style="-fx-text-fill: #2a9d8f; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                                <HBox alignment="BASELINE_LEFT" spacing="10">
+                                    <Label fx:id="totalVolumeLabel" text="0" style="-fx-text-fill: #ffffff; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                                    <Label text="mL" style="-fx-text-fill: #8d99ae; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </GridPane>
+
+                    <!-- Charts & Activity Ticker Layout -->
+                    <HBox spacing="25">
+                        
+                        <!-- Bar Chart -->
+                        <VBox spacing="10" styleClass="auth-card" HBox.hgrow="ALWAYS">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                            <children>
+                                <Label text="Eligible Donors by Blood Group" style="-fx-text-fill: #caf0f8; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                <BarChart fx:id="donorDistributionChart" legendVisible="false" prefHeight="320">
+                                    <xAxis>
+                                        <CategoryAxis label="Blood Type" tickLabelFill="WHITE"/>
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis label="Count" tickLabelFill="WHITE"/>
+                                    </yAxis>
+                                </BarChart>
+                            </children>
+                        </VBox>
+
+                        <!-- Live Audit Logs List -->
+                        <VBox fx:id="activityLogSection" spacing="10" styleClass="auth-card" prefWidth="380">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                            <children>
+                                <Label text="System Operations Ticker" style="-fx-text-fill: #caf0f8; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                <ListView fx:id="activityLogListView" prefHeight="320" 
+                                          style="-fx-background-color: #0f0f14; -fx-control-inner-background: #0f0f14; -fx-background-insets: 0; -fx-padding: 5;"/>
+                            </children>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Bottom Status Console -->
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="consoleLabel" style="-fx-text-fill: #2a9d8f; -fx-font-family: 'Courier New'; -fx-font-size: 13px;" wrapText="true"/>
+                    </HBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

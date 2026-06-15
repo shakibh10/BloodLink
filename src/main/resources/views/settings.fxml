@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.bloodlink.controller.SettingsController"
+            style="-fx-background-color: #0f0f14;" 
+            stylesheets="@../css/style.css"
+            prefWidth="1100" 
+            prefHeight="750">
+
+    <!-- Top Navigation Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #1a1a24; -fx-padding: 15 30 15 30; -fx-border-color: #2b2b38; -fx-border-width: 0 0 1 0;">
+            <Label text="BloodLink" style="-fx-text-fill: #0077b6; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <Label fx:id="welcomeUserLabel" text="Welcome, User" style="-fx-text-fill: #caf0f8; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button fx:id="logoutButton" text="Log Out" onAction="#handleLogout" styleClass="button-secondary"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- Side Menu Panel -->
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #1a1a24; -fx-padding: 25 15 25 15; -fx-border-color: #2b2b38; -fx-border-width: 0 1 0 0;" prefWidth="230">
+            <Label text="NAVIGATION" style="-fx-text-fill: #8d99ae; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+            
+            <Button text="Dashboard" onAction="#handleGoToDashboard" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button text="Donors" onAction="#handleGoToDonors" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button text="Blood Requests" onAction="#handleGoToRequests" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button text="Donations" onAction="#handleGoToDonations" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button text="Analytics" onAction="#handleGoToAnalytics" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button text="Notifications" onAction="#handleGoToNotifications" styleClass="button-secondary" maxWidth="Infinity" />
+            <Button text="Settings" onAction="#handleGoToSettings" styleClass="button-primary" maxWidth="Infinity" style="-fx-background-color: linear-gradient(to right, #023e8a, #0077b6);" />
+            
+            <Region VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+
+    <!-- Center Content -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" stylesheets="@../css/style.css">
+            <content>
+                <VBox spacing="25" style="-fx-padding: 30;" alignment="TOP_CENTER">
+                    <Label text="System Settings" style="-fx-text-fill: #90e0ef; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+                    <!-- System Rules Card (visible to ALL users) -->
+                    <VBox spacing="15" maxWidth="500" styleClass="auth-card" style="-fx-padding: 30; -fx-alignment: center-left;">
+                        <Label text="System Rules Configuration" style="-fx-text-fill: #caf0f8; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        
+                        <Label text="Minimum Donation Interval (Days)" style="-fx-text-fill: #8d99ae;"/>
+                        <TextField fx:id="intervalDaysField" styleClass="text-field" promptText="90"/>
+                        
+                        <HBox alignment="CENTER" style="-fx-padding: 20 0 0 0;">
+                            <Button text="Save Settings" onAction="#handleSaveSettings" styleClass="button-primary" style="-fx-background-color: #2a9d8f; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 30;"/>
+                        </HBox>
+                        
+                        <Label fx:id="statusLabel" wrapText="true" alignment="CENTER" maxWidth="Infinity" style="-fx-padding: 10 0 0 0;"/>
+                    </VBox>
+
+                    <!-- Database Config Card (ADMIN ONLY - hidden at runtime for non-admins) -->
+                    <VBox fx:id="dbConfigSection" spacing="15" maxWidth="500" styleClass="auth-card" style="-fx-padding: 30; -fx-alignment: center-left;">
+                        <Label style="-fx-text-fill: #ff4d5a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 0 0 4 0;" text="🔒 ADMIN ONLY"/>
+                        <Label text="Database Configuration" style="-fx-text-fill: #caf0f8; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        
+                        <Label text="Database URL" style="-fx-text-fill: #8d99ae;"/>
+                        <TextField fx:id="dbUrlField" styleClass="text-field" promptText="jdbc:mysql://localhost:3306/bloodlink"/>
+                        
+                        <Label text="Username" style="-fx-text-fill: #8d99ae;"/>
+                        <TextField fx:id="dbUsernameField" styleClass="text-field" promptText="root"/>
+                        
+                        <Label text="Password" style="-fx-text-fill: #8d99ae;"/>
+                        <PasswordField fx:id="dbPasswordField" styleClass="text-field" promptText="password"/>
+
+                        <HBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+                            <Button text="Save DB Config" onAction="#handleSaveDbConfig" styleClass="button-primary" style="-fx-background-color: #e63946; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 8 24;"/>
+                        </HBox>
+                        
+                        <Label fx:id="dbStatusLabel" wrapText="true" alignment="CENTER" maxWidth="Infinity" style="-fx-padding: 6 0 0 0;"/>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
